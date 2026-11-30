@@ -1,0 +1,3301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="LUCA program knowledge center and conversational reference assistant.">
+
+    <title>LUCA | Knowledge Center</title>
+
+    <style>
+
+        /* =============================================
+           01. DESIGN SYSTEM
+           Change these variables to update the branding.
+           ============================================= */
+
+        :root {
+            --navy: #142b45;
+            --navy-dark: #0c2036;
+            --blue: #005ea2;
+            --blue-hover: #004779;
+            --blue-light: #e8f1f8;
+
+            --white: #ffffff;
+            --surface: #f4f6f8;
+            --surface-hover: #e9eef3;
+
+            --text: #202b33;
+            --text-secondary: #526373;
+            --border: #d6dee6;
+            --border-dark: #8b9bad;
+
+            --success: #247447;
+            --warning: #806017;
+            --danger: #b42318;
+
+            --header-height: 76px;
+            --sidebar-width: 264px;
+            --content-width: 850px;
+
+            --radius: 5px;
+
+            --font: Arial, Helvetica, sans-serif;
+        }
+
+        /* =============================================
+           02. GLOBAL STYLES
+           ============================================= */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--white);
+            color: var(--text);
+            font-size: 15px;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button,
+        textarea,
+        input {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        button:disabled {
+            cursor: not-allowed;
+            opacity: 0.55;
+        }
+
+        a {
+            color: var(--blue);
+            text-underline-offset: 3px;
+        }
+
+        a:hover {
+            color: var(--blue-hover);
+        }
+
+        button,
+        a,
+        textarea {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--blue);
+            outline-offset: 3px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        svg {
+            flex-shrink: 0;
+        }
+
+        .skip-link {
+            position: fixed;
+            top: -100px;
+            left: 16px;
+            z-index: 100;
+            padding: 12px 20px;
+            color: white;
+            background: var(--navy);
+        }
+
+        .skip-link:focus {
+            top: 12px;
+        }
+
+        /* =============================================
+           03. APPLICATION LAYOUT
+           ============================================= */
+
+        .app {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+        }
+
+        /* =============================================
+           04. TOP HEADER
+           ============================================= */
+
+        .site-header {
+            min-height: var(--header-height);
+            background: var(--navy);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 30px;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .brand-logo {
+            font-size: 33px;
+            line-height: 1;
+            font-weight: 800;
+            letter-spacing: -1.8px;
+        }
+
+        .brand-divider {
+            width: 1px;
+            height: 38px;
+            background: #65809a;
+        }
+
+        .brand-title {
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .brand-subtitle {
+            font-size: 12px;
+            color: #c6d6e5;
+            margin-top: 4px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .header-link {
+            color: #ffffff;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .header-link:hover {
+            color: #d6e8ff;
+            text-decoration: underline;
+        }
+
+        .prototype-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            border: 1px solid #7890a8;
+            padding: 5px 10px;
+            border-radius: 3px;
+            white-space: nowrap;
+        }
+
+        /* =============================================
+           05. BREADCRUMB
+           ============================================= */
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 43px;
+            padding: 8px 30px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .breadcrumb a {
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* =============================================
+           06. SIDEBAR
+           ============================================= */
+
+        .workspace {
+            display: flex;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .sidebar {
+            width: var(--sidebar-width);
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            padding: 24px 18px;
+            overflow-y: auto;
+        }
+
+        .new-conversation {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 12px 15px;
+            color: var(--white);
+            background: var(--blue);
+            border: 1px solid var(--blue);
+            border-radius: var(--radius);
+            font-weight: 600;
+            font-size: 14px;
+            text-align: left;
+        }
+
+        .new-conversation:hover {
+            background: var(--blue-hover);
+        }
+
+        .sidebar-section {
+            margin-top: 32px;
+        }
+
+        .section-label {
+            margin: 0 0 12px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-size: 10px;
+            letter-spacing: 1.35px;
+            font-weight: 700;
+        }
+
+        .conversation-list {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .conversation-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 11px;
+            border: 1px solid transparent;
+            border-radius: var(--radius);
+            background: transparent;
+            color: var(--text);
+            font-size: 13px;
+            text-align: left;
+        }
+
+        .conversation-item.active {
+            border-color: var(--border);
+            background: var(--white);
+        }
+
+        .conversation-title {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .empty-history {
+            color: var(--text-secondary);
+            font-size: 13px;
+            padding: 5px 2px;
+        }
+
+        .resource-link {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 10px 4px;
+            color: var(--text);
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .resource-link:hover {
+            color: var(--blue);
+            text-decoration: underline;
+        }
+
+        .resource-link .external-icon {
+            margin-left: auto;
+            color: var(--text-secondary);
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 32px;
+        }
+
+        .sidebar-footer {
+            padding-top: 17px;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .version {
+            display: block;
+            margin-top: 10px;
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        /* =============================================
+           07. MAIN WORKSPACE
+           ============================================= */
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            background: var(--white);
+        }
+
+        .workspace-header {
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 30px;
+            border-bottom: 1px solid var(--border);
+            gap: 15px;
+        }
+
+        .workspace-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .workspace-heading h2 {
+            margin: 0;
+            color: var(--navy);
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--text-secondary);
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--warning);
+        }
+
+        .status.connected .status-dot {
+            background: var(--success);
+        }
+
+        .status.error .status-dot {
+            background: var(--danger);
+        }
+
+        .status.connecting .status-dot {
+            background: var(--blue);
+        }
+
+        .mobile-new {
+            display: none;
+            border: none;
+            background: none;
+            color: var(--blue);
+            padding: 6px;
+        }
+
+        /* =============================================
+           08. SCROLLABLE CONTENT AREA
+           ============================================= */
+
+        .content-scroll {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            scrollbar-color: #b8c4cf transparent;
+            overscroll-behavior: contain;
+        }
+
+        /* =============================================
+           09. WELCOME SCREEN
+           ============================================= */
+
+        .welcome {
+            width: 100%;
+            max-width: 760px;
+            margin: auto;
+            padding: 50px 36px;
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            color: var(--blue);
+        }
+
+        .welcome h1 {
+            margin: 14px 0 16px;
+            font-size: clamp(30px, 4vw, 44px);
+            line-height: 1.16;
+            font-weight: 700;
+            letter-spacing: -1.3px;
+            color: var(--navy);
+        }
+
+        .welcome-description {
+            margin: 0;
+            max-width: 620px;
+            color: var(--text-secondary);
+            font-size: 16px;
+            line-height: 1.75;
+        }
+
+        .suggested-questions {
+            margin-top: 38px;
+        }
+
+        .suggestion-heading {
+            margin-bottom: 8px;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .suggestion {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 16px 4px;
+            gap: 16px;
+            border: none;
+            border-bottom: 1px solid var(--border);
+            background: var(--white);
+            color: var(--blue);
+            text-align: left;
+            font-size: 14px;
+            transition: background 120ms;
+        }
+
+        .suggestion:hover {
+            background: var(--surface);
+        }
+
+        .suggestion-arrow {
+            color: var(--text-secondary);
+        }
+
+        .welcome-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-top: 30px;
+            font-size: 12px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        /* =============================================
+           10. CHAT MESSAGES
+           Used by the fully custom demonstration mode.
+           ============================================= */
+
+        .messages {
+            width: 100%;
+            max-width: var(--content-width);
+            margin: 0 auto;
+            padding: 30px 35px;
+        }
+
+        .message {
+            margin-bottom: 32px;
+            animation: message-in 150ms ease-out;
+        }
+
+        .message-author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .assistant-avatar {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            background: var(--navy);
+            color: var(--white);
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 4px;
+        }
+
+        .message-body {
+            font-size: 15px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+        }
+
+        .message.assistant .message-body {
+            padding-left: 40px;
+        }
+
+        .message.user {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .message.user .message-body {
+            max-width: 85%;
+            padding: 13px 18px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+        }
+
+        .message-sources {
+            padding-left: 40px;
+            margin-top: 18px;
+        }
+
+        .sources-heading {
+            margin-bottom: 7px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .source-link {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 9px 0;
+            font-size: 13px;
+        }
+
+        .message-actions {
+            display: flex;
+            gap: 10px;
+            padding-left: 40px;
+            margin-top: 14px;
+        }
+
+        .text-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 6px 10px;
+            color: var(--text-secondary);
+            background: var(--white);
+            font-size: 12px;
+        }
+
+        .text-button:hover {
+            color: var(--blue);
+            background: var(--surface);
+        }
+
+        .loading-message {
+            color: var(--text-secondary);
+            font-size: 14px;
+            padding: 12px 0 12px 40px;
+        }
+
+        @keyframes message-in {
+            from {
+                opacity: 0;
+                transform: translateY(3px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =============================================
+           11. MESSAGE COMPOSER
+           ============================================= */
+
+        .composer {
+            flex-shrink: 0;
+            padding: 12px 30px 19px;
+            background: var(--white);
+        }
+
+        .composer-inner {
+            max-width: var(--content-width);
+            margin: 0 auto;
+        }
+
+        .composer-label {
+            display: block;
+            margin-bottom: 7px;
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .input-container {
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+            padding: 9px;
+            border: 1px solid var(--border-dark);
+            border-radius: 6px;
+            background: var(--white);
+        }
+
+        .input-container:focus-within {
+            border-color: var(--blue);
+            outline: 2px solid var(--blue);
+            outline-offset: 1px;
+        }
+
+        .question-input {
+            flex: 1;
+            min-width: 0;
+            min-height: 48px;
+            max-height: 180px;
+            resize: none;
+            overflow-y: auto;
+            padding: 12px 10px;
+            color: var(--text);
+            background: var(--white);
+            border: none;
+            outline: none;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .question-input:focus-visible {
+            outline: none;
+        }
+
+        .question-input::placeholder {
+            color: #697989;
+        }
+
+        .send-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 44px;
+            padding: 11px 18px;
+            color: var(--white);
+            background: var(--blue);
+            border: 0;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .send-button:hover:not(:disabled) {
+            background: var(--blue-hover);
+        }
+
+        .composer-footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin-top: 10px;
+            font-size: 11px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        .keyboard-hint {
+            white-space: nowrap;
+        }
+
+        /* =============================================
+           12. LIVE MICROSOFT WEB CHAT
+           This replaces the demo chat in Copilot mode.
+           ============================================= */
+
+        .live-workspace {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .webchat {
+            flex: 1;
+            width: 100%;
+            min-height: 0;
+            max-width: var(--content-width);
+            margin: 0 auto;
+        }
+
+        .live-footer {
+            flex-shrink: 0;
+            padding: 10px 24px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 11px;
+        }
+
+        /* =============================================
+           13. CONNECTION SCREEN
+           ============================================= */
+
+        .connection-panel {
+            width: 100%;
+            max-width: 600px;
+            margin: auto;
+            padding: 35px;
+        }
+
+        .connection-panel h2 {
+            color: var(--navy);
+            font-size: 24px;
+            margin-top: 0;
+        }
+
+        .connection-panel p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .connection-panel button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 4px;
+            background: var(--blue);
+            color: white;
+            font-weight: 600;
+        }
+
+        /* =============================================
+           14. MOBILE RESPONSIVENESS
+           ============================================= */
+
+        @media (max-width: 900px) {
+
+            :root {
+                --sidebar-width: 220px;
+            }
+
+            .header-link {
+                display: none;
+            }
+
+            .site-header {
+                padding: 14px 22px;
+            }
+
+            .welcome {
+                padding: 35px 28px;
+            }
+
+            .composer-footer {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .keyboard-hint {
+                display: none;
+            }
+        }
+
+        @media (max-width: 650px) {
+
+            .sidebar {
+                display: none;
+            }
+
+            .site-header {
+                min-height: 72px;
+                padding: 12px 16px;
+                gap: 12px;
+            }
+
+            .brand {
+                gap: 12px;
+            }
+
+            .brand-logo {
+                font-size: 25px;
+            }
+
+            .brand-divider {
+                height: 30px;
+            }
+
+            .brand-title {
+                font-size: 12px;
+            }
+
+            .brand-subtitle {
+                font-size: 10px;
+            }
+
+            .prototype-label {
+                font-size: 8px;
+                padding: 4px 6px;
+            }
+
+            .breadcrumb {
+                padding: 8px 16px;
+                font-size: 11px;
+            }
+
+            .workspace-header {
+                padding: 11px 16px;
+                min-height: 52px;
+            }
+
+            .workspace-heading h2 {
+                font-size: 14px;
+            }
+
+            .mobile-new {
+                display: inline-flex;
+            }
+
+            .status {
+                font-size: 11px;
+            }
+
+            .welcome {
+                padding: 26px 20px;
+            }
+
+            .welcome h1 {
+                font-size: 32px;
+            }
+
+            .welcome-description {
+                font-size: 14px;
+            }
+
+            .suggested-questions {
+                margin-top: 25px;
+            }
+
+            .suggestion {
+                font-size: 13px;
+                padding: 13px 2px;
+            }
+
+            .messages {
+                padding: 22px 17px;
+            }
+
+            .message-body {
+                font-size: 14px;
+            }
+
+            .message.assistant .message-body,
+            .message-sources,
+            .message-actions {
+                padding-left: 0;
+            }
+
+            .message.user .message-body {
+                max-width: 95%;
+            }
+
+            .composer {
+                padding: 10px 14px 14px;
+            }
+
+            .send-button {
+                padding: 10px 12px;
+            }
+
+            .question-input {
+                font-size: 16px;
+                padding: 9px 5px;
+            }
+
+            .composer-footer {
+                font-size: 10px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<a class="skip-link" href="#main">
+    Skip to main content
+</a>
+
+<div class="app">
+
+    <!-- =============================================
+         15. HEADER AND BRANDING
+
+         TODO:
+         Replace the LUCA text wordmark with the approved
+         program or Census Bureau logo when authorized.
+
+         Example:
+         <img src="assets/approved-logo.svg"
+              alt="Local Update of Census Addresses"
+              width="110">
+         ============================================= -->
+
+    <header class="site-header">
+
+        <div class="brand">
+
+            <div class="brand-logo">LUCA</div>
+
+            <div class="brand-divider"
+                 aria-hidden="true"></div>
+
+            <div>
+                <div class="brand-title">
+                    Local Update of Census Addresses
+                </div>
+
+                <div class="brand-subtitle">
+                    2030 Census | Program Resources
+                </div>
+            </div>
+
+        </div>
+
+        <div class="header-right">
+
+            <a class="header-link"
+               href="https://www.census.gov/programs-surveys/decennial-census/about/luca.html"
+               target="_blank"
+               rel="noopener noreferrer">
+                Program website &#8599;
+            </a>
+
+            <span class="prototype-label">
+                PROTOTYPE
+            </span>
+
+        </div>
+
+    </header>
+
+    <!-- Breadcrumb navigation -->
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+
+        <a href="https://www.census.gov/programs-surveys/decennial-census/about/luca.html"
+           target="_blank"
+           rel="noopener noreferrer">
+            LUCA program
+        </a>
+
+        <span aria-hidden="true">/</span>
+
+        <span aria-current="page">
+            Knowledge center
+        </span>
+
+    </nav>
+
+    <div class="workspace">
+
+        <!-- =========================================
+             16. SIDEBAR
+             ========================================= -->
+
+        <aside class="sidebar"
+               aria-label="Conversation and resources">
+
+            <button class="new-conversation"
+                    id="newConversation"
+                    type="button">
+
+                <svg width="18" height="18"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     aria-hidden="true">
+
+                    <path d="M12 5v14M5 12h14"/>
+
+                </svg>
+
+                New conversation
+
+            </button>
+
+            <section class="sidebar-section">
+
+                <h2 class="section-label">
+                    Current conversation
+                </h2>
+
+                <!-- No conversations are saved to disk.
+                     The title exists only in this page. -->
+
+                <div class="conversation-list"
+                     id="conversationList">
+
+                    <div class="empty-history">
+                        No questions yet
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="sidebar-section">
+
+                <h2 class="section-label">
+                    Program resources
+                </h2>
+
+                <!-- TODO:
+                     Replace or expand these links using
+                     approved program documentation. -->
+
+                <a class="resource-link"
+                   href="https://www.census.gov/programs-surveys/decennial-census/about/luca.html"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <svg width="16" height="16"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.6"
+                         aria-hidden="true">
+
+                        <path d="M4 5h16v14H4z"/>
+                        <path d="M8 9h8M8 13h8"/>
+
+                    </svg>
+
+                    Program overview
+
+                    <span class="external-icon"
+                          aria-hidden="true">&#8599;</span>
+
+                </a>
+
+                <a class="resource-link"
+                   href="https://www2.census.gov/programs-surveys/decennial/2030/program-management/luca/faqs-2030-luca.pdf"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <svg width="16" height="16"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.6"
+                         aria-hidden="true">
+
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 5"/>
+                        <path d="M12 17h.01"/>
+
+                    </svg>
+
+                    Frequently asked questions
+
+                    <span class="external-icon"
+                          aria-hidden="true">&#8599;</span>
+
+                </a>
+
+                <a class="resource-link"
+                   href="https://www2.census.gov/programs-surveys/decennial/2030/program-management/luca/glossary-2030-luca.pdf"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <svg width="16" height="16"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.6"
+                         aria-hidden="true">
+
+                        <path d="M5 4h14v16H5z"/>
+                        <path d="M9 8h6M9 12h6M9 16h6"/>
+
+                    </svg>
+
+                    Glossary and key terms
+
+                    <span class="external-icon"
+                          aria-hidden="true">&#8599;</span>
+
+                </a>
+
+                <a class="resource-link"
+                   href="https://www.census.gov/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <svg width="16" height="16"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.6"
+                         aria-hidden="true">
+
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M3 12h18"/>
+                        <ellipse cx="12" cy="12"
+                                 rx="4" ry="9"/>
+
+                    </svg>
+
+                    Census Bureau
+
+                    <span class="external-icon"
+                          aria-hidden="true">&#8599;</span>
+
+                </a>
+
+            </section>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-footer">
+
+                    <strong>About this prototype</strong>
+
+                    <p>
+                        A conversational interface for
+                        exploring LUCA program information
+                        and reference materials.
+                    </p>
+
+                    Not an official Census service.
+
+                    <span class="version">
+                        Version 0.2.0
+                    </span>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+        <!-- =========================================
+             17. MAIN CONTENT
+             ========================================= -->
+
+        <main class="main" id="main">
+
+            <div class="workspace-header">
+
+                <div class="workspace-heading">
+
+                    <button class="mobile-new"
+                            id="mobileNew"
+                            type="button"
+                            aria-label="Start new conversation">
+
+                        <svg width="20" height="20"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.8"
+                             aria-hidden="true">
+
+                            <path d="M12 5v14M5 12h14"/>
+
+                        </svg>
+
+                    </button>
+
+                    <h2>Knowledge center</h2>
+
+                </div>
+
+                <div class="status"
+                     id="connectionStatus"
+                     role="status">
+
+                    <span class="status-dot"
+                          aria-hidden="true"></span>
+
+                    <span id="statusText">
+                        Demo mode
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- =====================================
+                 18. DEMONSTRATION INTERFACE
+                 ===================================== -->
+
+            <div class="content-scroll"
+                 id="contentScroll">
+
+                <section class="welcome" id="welcome">
+
+                    <div class="eyebrow">
+                        Program information
+                    </div>
+
+                    <h1>How can we help?</h1>
+
+                    <p class="welcome-description">
+                        Find answers to questions about the
+                        Local Update of Census Addresses
+                        program, participation requirements,
+                        address review procedures and
+                        program documentation.
+                    </p>
+
+                    <div class="suggested-questions">
+
+                        <h2 class="suggestion-heading">
+                            Common questions
+                        </h2>
+
+                        <!-- TODO:
+                             Replace these with common
+                             questions from real LUCA users. -->
+
+                        <button class="suggestion"
+                                type="button"
+                                data-question="What is the purpose of the LUCA program?">
+
+                            What is the purpose of the
+                            LUCA program?
+
+                            <span class="suggestion-arrow"
+                                  aria-hidden="true">
+                                &#8594;
+                            </span>
+
+                        </button>
+
+                        <button class="suggestion"
+                                type="button"
+                                data-question="Who is eligible to participate in LUCA?">
+
+                            Who is eligible to participate
+                            in LUCA?
+
+                            <span class="suggestion-arrow"
+                                  aria-hidden="true">
+                                &#8594;
+                            </span>
+
+                        </button>
+
+                        <button class="suggestion"
+                                type="button"
+                                data-question="Where can I find program documentation?">
+
+                            Where can I find program
+                            documentation?
+
+                            <span class="suggestion-arrow"
+                                  aria-hidden="true">
+                                &#8594;
+                            </span>
+
+                        </button>
+
+                        <button class="suggestion"
+                                type="button"
+                                data-question="What information should I avoid sharing here?">
+
+                            What information should I
+                            avoid sharing here?
+
+                            <span class="suggestion-arrow"
+                                  aria-hidden="true">
+                                &#8594;
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                    <div class="welcome-note">
+
+                        <svg width="17" height="17"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.8"
+                             aria-hidden="true">
+
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M12 11v6M12 7h.01"/>
+
+                        </svg>
+
+                        <span id="welcomeNote">
+                            This demonstration uses sample
+                            answers. It is not yet connected
+                            to the program knowledge base.
+                        </span>
+
+                    </div>
+
+                </section>
+
+                <!-- Messages are rendered here by JS. -->
+
+                <section class="messages"
+                         id="messages"
+                         role="log"
+                         aria-label="Conversation"
+                         aria-live="polite"
+                         hidden>
+                </section>
+
+            </div>
+
+            <!-- =====================================
+                 19. MESSAGE INPUT
+                 ===================================== -->
+
+            <section class="composer" id="composer">
+
+                <div class="composer-inner">
+
+                    <label class="composer-label"
+                           for="questionInput">
+                        Ask a question
+                    </label>
+
+                    <form id="questionForm"
+                          class="input-container">
+
+                        <textarea
+                            class="question-input"
+                            id="questionInput"
+                            rows="1"
+                            maxlength="4000"
+                            placeholder="Enter your question about LUCA..."
+                            autocomplete="off"
+                            required
+                        ></textarea>
+
+                        <button class="send-button"
+                                id="sendButton"
+                                type="submit"
+                                disabled>
+
+                            Send
+
+                            <svg width="17" height="17"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="2"
+                                 aria-hidden="true">
+
+                                <path d="M5 12h14"/>
+                                <path d="m12 5 7 7-7 7"/>
+
+                            </svg>
+
+                        </button>
+
+                    </form>
+
+                    <div class="composer-footer">
+
+                        <span>
+                            Do not enter confidential
+                            Census records or personal
+                            information.
+                        </span>
+
+                        <span class="keyboard-hint">
+                            Enter to send &middot;
+                            Shift + Enter for new line
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- =====================================
+                 20. LIVE COPILOT INTERFACE
+
+                 Microsoft Web Chat renders inside
+                 this container in Copilot mode.
+
+                 Web Chat handles message formatting,
+                 rich activities and supported citations.
+                 ===================================== -->
+
+            <section class="live-workspace"
+                     id="liveWorkspace"
+                     hidden>
+
+                <div class="webchat"
+                     id="webchat"
+                     role="region"
+                     aria-label="LUCA program conversation">
+                </div>
+
+                <footer class="live-footer">
+                    Verify important information against
+                    official program documents.
+                    Do not submit confidential information.
+                </footer>
+
+            </section>
+
+            <!-- Connection/loading/error screen -->
+
+            <section class="connection-panel"
+                     id="connectionPanel"
+                     aria-live="polite"
+                     hidden>
+
+                <h2 id="connectionTitle">
+                    Connecting to knowledge center
+                </h2>
+
+                <p id="connectionDescription">
+                    Establishing a connection to the
+                    program knowledge assistant.
+                </p>
+
+                <button id="retryButton"
+                        type="button"
+                        hidden>
+                    Try again
+                </button>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</div>
+
+<script>
+
+    "use strict";
+
+    /* =============================================
+       21. MAIN APPLICATION CONFIGURATION
+
+       THIS IS THE PRIMARY SECTION TO EDIT.
+
+       Do not place API secrets, passwords, confidential
+       documents or restricted endpoints in public GitHub.
+
+       mode: "demo"
+       - Works immediately.
+       - No external AI connection.
+       - Uses fixed sample answers.
+
+       mode: "copilot"
+       - Connects to a published Copilot Studio agent.
+       - Requires an authorized connection configuration.
+       ============================================= */
+
+    const CONFIG = {
+
+        mode: "demo",
+
+        /*
+         * TODO: COPILOT STUDIO TOKEN ENDPOINT
+         *
+         * In Copilot Studio:
+         * Agent > Channels > Mobile app > Token Endpoint
+         *
+         * Paste the authorized test endpoint below.
+         *
+         * This must be a token endpoint URL,
+         * NOT a Direct Line secret.
+         */
+
+        tokenEndpoint: "",
+
+        /*
+         * TODO: SECURE TOKEN BROKER
+         *
+         * Recommended for eventual production deployment.
+         *
+         * This is YOUR organization's backend endpoint,
+         * not an endpoint automatically created by this file.
+         *
+         * Example:
+         * tokenBroker: "/api/chat/token"
+         *
+         * Expected JSON response:
+         * {
+         *   "token": "short-lived-token",
+         *   "domain": "https://.../v3/directline"
+         * }
+         *
+         * The backend must implement authorization,
+         * applicable security controls and token generation.
+         *
+         * Leave empty for an authorized direct-endpoint test.
+         */
+
+        tokenBroker: "",
+
+        /*
+         * Official Microsoft Web Chat library.
+         *
+         * TODO for production:
+         * Pin a reviewed version and use an approved
+         * hosting location if required by your organization.
+         */
+
+        webChatScript:
+            "https://cdn.botframework.com/botframework-webchat/latest/webchat.js",
+
+        /*
+         * General application settings.
+         */
+
+        maxQuestionLength: 4000,
+
+        demoResponseDelay: 450,
+
+        requestTimeout: 20000,
+
+        /*
+         * Public reference links.
+         * These are used only for demonstration responses.
+         * Live citations are supplied by Copilot Studio.
+         */
+
+        programUrl:
+            "https://www.census.gov/programs-surveys/decennial-census/about/luca.html",
+
+        faqUrl:
+            "https://www2.census.gov/programs-surveys/decennial/2030/program-management/luca/faqs-2030-luca.pdf"
+
+    };
+
+    /* =============================================
+       22. APPLICATION STATE
+
+       Conversation information is kept in memory only.
+
+       This prototype does not use:
+       - localStorage
+       - databases
+       - tracking cookies
+       - Microsoft Lists
+       - Power Automate
+
+       Microsoft may independently retain conversations
+       according to its configured service policies.
+       ============================================= */
+
+    const state = {
+
+        busy: false,
+
+        conversationStarted: false,
+
+        generation: 0,
+
+        directLine: null,
+
+        directLineSubscriptions: [],
+
+        webChatLoaded: null
+
+    };
+
+    /* =============================================
+       23. DOM REFERENCES
+       ============================================= */
+
+    const elements = {
+
+        welcome:
+            document.getElementById("welcome"),
+
+        messages:
+            document.getElementById("messages"),
+
+        contentScroll:
+            document.getElementById("contentScroll"),
+
+        composer:
+            document.getElementById("composer"),
+
+        input:
+            document.getElementById("questionInput"),
+
+        form:
+            document.getElementById("questionForm"),
+
+        sendButton:
+            document.getElementById("sendButton"),
+
+        newConversation:
+            document.getElementById("newConversation"),
+
+        mobileNew:
+            document.getElementById("mobileNew"),
+
+        conversationList:
+            document.getElementById("conversationList"),
+
+        connectionStatus:
+            document.getElementById("connectionStatus"),
+
+        statusText:
+            document.getElementById("statusText"),
+
+        liveWorkspace:
+            document.getElementById("liveWorkspace"),
+
+        webchat:
+            document.getElementById("webchat"),
+
+        connectionPanel:
+            document.getElementById("connectionPanel"),
+
+        connectionTitle:
+            document.getElementById("connectionTitle"),
+
+        connectionDescription:
+            document.getElementById("connectionDescription"),
+
+        retryButton:
+            document.getElementById("retryButton")
+
+    };
+
+    /* =============================================
+       24. GENERAL HELPER FUNCTIONS
+       ============================================= */
+
+    function createElement(tag, className, text) {
+
+        const element = document.createElement(tag);
+
+        if (className) {
+            element.className = className;
+        }
+
+        /*
+         * Use textContent rather than innerHTML
+         * for user and agent messages.
+         *
+         * This prevents untrusted text from being
+         * interpreted as executable HTML.
+         */
+
+        if (typeof text === "string") {
+            element.textContent = text;
+        }
+
+        return element;
+
+    }
+
+    function setStatus(text, type = "") {
+
+        elements.statusText.textContent = text;
+
+        elements.connectionStatus.className =
+            "status" + (type ? " " + type : "");
+
+    }
+
+    function scrollToBottom() {
+
+        elements.contentScroll.scrollTop =
+            elements.contentScroll.scrollHeight;
+
+    }
+
+    function updateSendButton() {
+
+        elements.sendButton.disabled =
+            state.busy ||
+            !elements.input.value.trim();
+
+    }
+
+    function resizeInput() {
+
+        elements.input.style.height = "auto";
+
+        elements.input.style.height =
+            Math.min(elements.input.scrollHeight, 180) + "px";
+
+    }
+
+    function delay(milliseconds) {
+
+        return new Promise(resolve => {
+
+            setTimeout(resolve, milliseconds);
+
+        });
+
+    }
+
+    /*
+     * Allow only HTTPS links in rendered references.
+     * Never render javascript: URLs or arbitrary HTML.
+     */
+
+    function safeUrl(value) {
+
+        try {
+
+            const url = new URL(value);
+
+            return url.protocol === "https:"
+                ? url.href
+                : null;
+
+        } catch {
+
+            return null;
+
+        }
+
+    }
+
+    /* =============================================
+       25. CONVERSATION SIDEBAR
+       ============================================= */
+
+    function setConversationTitle(question) {
+
+        if (state.conversationStarted) {
+            return;
+        }
+
+        state.conversationStarted = true;
+
+        elements.conversationList.replaceChildren();
+
+        const item = createElement(
+            "div",
+            "conversation-item active"
+        );
+
+        const symbol = createElement(
+            "span",
+            "",
+            "\u25A4"
+        );
+
+        symbol.setAttribute("aria-hidden", "true");
+
+        const title = createElement(
+            "span",
+            "conversation-title",
+            question
+        );
+
+        title.title = question;
+
+        item.append(symbol, title);
+
+        elements.conversationList.append(item);
+
+    }
+
+    function resetConversationTitle() {
+
+        state.conversationStarted = false;
+
+        elements.conversationList.replaceChildren(
+            createElement(
+                "div",
+                "empty-history",
+                "No questions yet"
+            )
+        );
+
+    }
+
+    /* =============================================
+       26. RENDERING DEMO MESSAGES
+       ============================================= */
+
+    function addMessage(role, text, sources = []) {
+
+        const message = createElement(
+            "article",
+            "message " + role
+        );
+
+        const author = createElement(
+            "div",
+            "message-author"
+        );
+
+        if (role === "assistant") {
+
+            const avatar = createElement(
+                "span",
+                "assistant-avatar",
+                "L"
+            );
+
+            avatar.setAttribute("aria-hidden", "true");
+
+            author.append(
+                avatar,
+                document.createTextNode(
+                    "LUCA Knowledge Center — Sample answer"
+                )
+            );
+
+        } else {
+
+            author.textContent = "You";
+
+        }
+
+        const body = createElement(
+            "div",
+            "message-body",
+            text
+        );
+
+        message.append(author, body);
+
+        /* Render reference links when available. */
+
+        if (sources.length > 0) {
+
+            const sourceContainer = createElement(
+                "div",
+                "message-sources"
+            );
+
+            sourceContainer.append(
+
+                createElement(
+                    "div",
+                    "sources-heading",
+                    "References"
+                )
+
+            );
+
+            sources.forEach(source => {
+
+                const url = safeUrl(source.url);
+
+                if (!url) return;
+
+                const link = createElement(
+                    "a",
+                    "source-link",
+                    source.title + " \u2197"
+                );
+
+                link.href = url;
+
+                link.target = "_blank";
+
+                link.rel = "noopener noreferrer";
+
+                sourceContainer.append(link);
+
+            });
+
+            message.append(sourceContainer);
+
+        }
+
+        /* Copy-answer button. */
+
+        if (role === "assistant") {
+
+            const actions = createElement(
+                "div",
+                "message-actions"
+            );
+
+            const copyButton = createElement(
+                "button",
+                "text-button",
+                "Copy answer"
+            );
+
+            copyButton.type = "button";
+
+            copyButton.addEventListener(
+                "click",
+                async () => {
+
+                    try {
+
+                        await navigator.clipboard.writeText(text);
+
+                        copyButton.textContent = "Copied";
+
+                        setTimeout(() => {
+
+                            copyButton.textContent =
+                                "Copy answer";
+
+                        }, 1500);
+
+                    } catch {
+
+                        copyButton.textContent =
+                            "Copy unavailable — select text";
+
+                    }
+
+                }
+            );
+
+            actions.append(copyButton);
+
+            message.append(actions);
+
+        }
+
+        elements.messages.append(message);
+
+        scrollToBottom();
+
+        return message;
+
+    }
+
+    function showLoadingMessage() {
+
+        const loading = createElement(
+            "div",
+            "loading-message",
+            "Preparing sample response..."
+        );
+
+        loading.setAttribute("role", "status");
+
+        elements.messages.append(loading);
+
+        scrollToBottom();
+
+        return loading;
+
+    }
+
+    /* =============================================
+       27. DEMONSTRATION KNOWLEDGE
+
+       IMPORTANT:
+       These are fixed sample responses.
+       They are not generated by an AI model.
+
+       In Copilot mode, this function is not used.
+       The published Copilot agent supplies the answers.
+
+       Keep sample responses conservative and public.
+       ============================================= */
+
+    function getDemoAnswer(question) {
+
+        const normalized = question
+            .toLowerCase()
+            .replace(/[?.!]+$/g, "")
+            .trim();
+
+        const programSource = {
+
+            title: "Census Bureau — LUCA program overview",
+
+            url: CONFIG.programUrl
+
+        };
+
+        const faqSource = {
+
+            title: "2030 LUCA Frequently Asked Questions",
+
+            url: CONFIG.faqUrl
+
+        };
+
+        if (
+            normalized === "what is luca" ||
+            normalized === "what is the purpose of the luca program" ||
+            normalized === "what does luca stand for"
+        ) {
+
+            return {
+
+                text:
+                    "The Local Update of Census Addresses " +
+                    "(LUCA) program provides eligible tribal, " +
+                    "state and local governments an opportunity " +
+                    "to review and comment on the Census Bureau " +
+                    "address list before the decennial census.\n\n" +
+                    "For complete program details, consult " +
+                    "the official LUCA reference materials.",
+
+                sources: [programSource]
+
+            };
+
+        }
+
+        if (
+            normalized === "who is eligible to participate in luca" ||
+            normalized === "who can participate in luca"
+        ) {
+
+            return {
+
+                text:
+                    "Eligible tribal, state and local governments " +
+                    "may participate in the LUCA program.\n\n" +
+                    "Specific participation requirements should " +
+                    "be verified against the current official " +
+                    "program guidance.",
+
+                sources: [
+                    programSource,
+                    faqSource
+                ]
+
+            };
+
+        }
+
+        if (
+            normalized === "where can i find program documentation" ||
+            normalized === "where can i find luca documentation"
+        ) {
+
+            return {
+
+                text:
+                    "Public LUCA reference materials are available " +
+                    "through the Census Bureau's official program " +
+                    "website.\n\n" +
+                    "The program overview and frequently asked " +
+                    "questions are linked below.",
+
+                sources: [
+                    programSource,
+                    faqSource
+                ]
+
+            };
+
+        }
+
+        if (
+            normalized === "what information should i avoid sharing here"
+        ) {
+
+            return {
+
+                text:
+                    "Do not enter confidential Census address " +
+                    "records, personally identifiable information, " +
+                    "passwords, credentials or restricted program " +
+                    "documents into this prototype.",
+
+                sources: []
+
+            };
+
+        }
+
+        /*
+         * Do not fabricate answers for unsupported questions.
+         * Explain the demo limitation instead.
+         */
+
+        return {
+
+            text:
+                "This prototype is currently operating in " +
+                "demonstration mode and is not connected to " +
+                "the Copilot Studio knowledge base.\n\n" +
+                "Once connected, the assistant will search " +
+                "the approved reference documents to answer " +
+                "your question.",
+
+            sources: []
+
+        };
+
+    }
+
+    /* =============================================
+       28. DEMONSTRATION MESSAGE HANDLING
+       ============================================= */
+
+    async function sendDemoMessage(rawQuestion) {
+
+        const question = rawQuestion.trim();
+
+        if (
+            state.busy ||
+            !question ||
+            question.length > CONFIG.maxQuestionLength
+        ) {
+            return;
+        }
+
+        state.busy = true;
+
+        const generation = state.generation;
+
+        setConversationTitle(question);
+
+        elements.welcome.hidden = true;
+
+        elements.messages.hidden = false;
+
+        addMessage("user", question);
+
+        elements.input.value = "";
+
+        resizeInput();
+
+        updateSendButton();
+
+        const loading = showLoadingMessage();
+
+        try {
+
+            /*
+             * This delay is only for demonstration.
+             * It does not represent real AI response time.
+             */
+
+            await delay(CONFIG.demoResponseDelay);
+
+            /*
+             * If the user starts a new conversation
+             * while waiting, discard the old response.
+             */
+
+            if (generation !== state.generation) {
+                return;
+            }
+
+            loading.remove();
+
+            const answer = getDemoAnswer(question);
+
+            addMessage(
+                "assistant",
+                answer.text,
+                answer.sources
+            );
+
+        } catch {
+
+            if (generation !== state.generation) {
+                return;
+            }
+
+            loading.remove();
+
+            addMessage(
+                "assistant",
+                "Something went wrong. Please try again."
+            );
+
+        } finally {
+
+            if (generation === state.generation) {
+
+                state.busy = false;
+
+                updateSendButton();
+
+                elements.input.focus();
+
+            }
+
+        }
+
+    }
+
+    function resetDemoConversation() {
+
+        state.generation++;
+
+        state.busy = false;
+
+        resetConversationTitle();
+
+        elements.messages.replaceChildren();
+
+        elements.messages.hidden = true;
+
+        elements.welcome.hidden = false;
+
+        elements.input.value = "";
+
+        resizeInput();
+
+        updateSendButton();
+
+        elements.contentScroll.scrollTop = 0;
+
+        elements.input.focus();
+
+    }
+
+    /* =============================================
+       29. NETWORK REQUEST HELPER
+
+       Used only when connecting to Copilot.
+       ============================================= */
+
+    async function fetchJson(url, options = {}) {
+
+        const controller = new AbortController();
+
+        const timeout = setTimeout(() => {
+
+            controller.abort();
+
+        }, CONFIG.requestTimeout);
+
+        try {
+
+            const response = await fetch(url, {
+
+                ...options,
+
+                signal: controller.signal,
+
+                cache: "no-store",
+
+                referrerPolicy: "no-referrer",
+
+                headers: {
+
+                    "Accept": "application/json",
+
+                    ...(options.headers || {})
+
+                }
+
+            });
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Connection request failed: HTTP " +
+                    response.status
+                );
+
+            }
+
+            return await response.json();
+
+        } finally {
+
+            clearTimeout(timeout);
+
+        }
+
+    }
+
+    /* =============================================
+       30. MICROSOFT WEB CHAT LIBRARY
+
+       Loads Microsoft's official Web Chat JavaScript
+       only when Copilot mode is enabled.
+
+       Demo mode does not load this external library.
+       ============================================= */
+
+    function loadMicrosoftWebChat() {
+
+        if (window.WebChat) {
+
+            return Promise.resolve(window.WebChat);
+
+        }
+
+        if (state.webChatLoaded) {
+
+            return state.webChatLoaded;
+
+        }
+
+        state.webChatLoaded = new Promise(
+            (resolve, reject) => {
+
+                const script =
+                    document.createElement("script");
+
+                let timeout;
+
+                const fail = () => {
+
+                    clearTimeout(timeout);
+
+                    script.remove();
+
+                    state.webChatLoaded = null;
+
+                    reject(
+                        new Error(
+                            "Microsoft Web Chat could not load."
+                        )
+                    );
+
+                };
+
+                script.src = CONFIG.webChatScript;
+
+                script.async = true;
+
+                script.crossOrigin = "anonymous";
+
+                script.onload = () => {
+
+                    clearTimeout(timeout);
+
+                    if (!window.WebChat) {
+
+                        fail();
+
+                        return;
+
+                    }
+
+                    resolve(window.WebChat);
+
+                };
+
+                script.onerror = fail;
+
+                timeout = setTimeout(
+                    fail,
+                    CONFIG.requestTimeout
+                );
+
+                document.head.append(script);
+
+            }
+        );
+
+        return state.webChatLoaded;
+
+    }
+
+    /* =============================================
+       31. COPILOT STUDIO CONNECTION
+
+       This uses Microsoft's documented approach:
+
+       1. Request regional channel settings.
+       2. Request a temporary Direct Line token.
+       3. Identify the regional Direct Line API.
+       4. Establish the agent conversation.
+
+       Official documentation:
+
+       https://learn.microsoft.com/en-us/microsoft-copilot-studio/customize-default-canvas
+
+       https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-connect-bot-to-custom-application
+       ============================================= */
+
+    async function getCopilotConnection() {
+
+        /*
+         * OPTION A:
+         * Organization-managed token broker.
+         *
+         * Recommended for production.
+         * The broker must be implemented separately.
+         */
+
+        if (CONFIG.tokenBroker) {
+
+            const brokerUrl = new URL(
+                CONFIG.tokenBroker,
+                window.location.href
+            );
+
+            if (
+                brokerUrl.origin !==
+                window.location.origin
+            ) {
+
+                throw new Error(
+                    "Configure a same-origin token broker."
+                );
+
+            }
+
+            const credentials = await fetchJson(
+                brokerUrl.href,
+                {
+                    credentials: "same-origin"
+                }
+            );
+
+            if (
+                typeof credentials.token !== "string" ||
+                !credentials.token ||
+                !safeUrl(credentials.domain)
+            ) {
+
+                throw new Error(
+                    "The token broker returned an invalid response."
+                );
+
+            }
+
+            return {
+
+                token: credentials.token,
+
+                domain: credentials.domain
+
+            };
+
+        }
+
+        /*
+         * OPTION B:
+         * Copilot Studio's provided token endpoint.
+         *
+         * Intended here for an approved test agent.
+         *
+         * Never substitute a Direct Line secret.
+         */
+
+        if (!CONFIG.tokenEndpoint.trim()) {
+
+            throw new Error(
+                "The Copilot Studio token endpoint " +
+                "has not been configured."
+            );
+
+        }
+
+        const endpoint = new URL(CONFIG.tokenEndpoint);
+
+        if (endpoint.protocol !== "https:") {
+
+            throw new Error(
+                "The Copilot endpoint must use HTTPS."
+            );
+
+        }
+
+        /*
+         * Microsoft's endpoint includes an api-version
+         * query parameter.
+         */
+
+        const apiVersion =
+            endpoint.searchParams.get("api-version");
+
+        if (!apiVersion) {
+
+            throw new Error(
+                "The Copilot token endpoint is missing " +
+                "its api-version parameter. Copy the " +
+                "complete URL from Copilot Studio."
+            );
+
+        }
+
+        /*
+         * Discover the Direct Line regional service
+         * instead of assuming a commercial-cloud URL.
+         */
+
+        const regionalSettingsUrl = new URL(
+            "/powervirtualagents/regionalchannelsettings",
+            endpoint.origin
+        );
+
+        regionalSettingsUrl.searchParams.set(
+            "api-version",
+            apiVersion
+        );
+
+        /*
+         * Retrieve regional settings and token
+         * in parallel.
+         */
+
+        const [settings, credentials] =
+            await Promise.all([
+
+                fetchJson(regionalSettingsUrl.href),
+
+                fetchJson(endpoint.href)
+
+            ]);
+
+        const directLineBase =
+            settings.channelUrlsById &&
+            settings.channelUrlsById.directline;
+
+        if (!safeUrl(directLineBase)) {
+
+            throw new Error(
+                "Microsoft did not return a valid " +
+                "regional Direct Line URL."
+            );
+
+        }
+
+        if (
+            typeof credentials.token !== "string" ||
+            !credentials.token
+        ) {
+
+            throw new Error(
+                "Microsoft did not return a usable " +
+                "conversation token."
+            );
+
+        }
+
+        /*
+         * Normalize the regional service URL.
+         */
+
+        const base = directLineBase.replace(/\/+$/, "");
+
+        const domain = base.endsWith("/v3/directline")
+            ? base
+            : base + "/v3/directline";
+
+        return {
+
+            token: credentials.token,
+
+            domain: domain
+
+        };
+
+    }
+
+    /* =============================================
+       32. MICROSOFT WEB CHAT APPEARANCE
+
+       Style Microsoft Web Chat so it matches
+       the surrounding knowledge center.
+
+       TODO:
+       Fine-tune these options after testing live
+       responses and citations from your actual agent.
+
+       Web Chat style reference:
+       https://github.com/microsoft/BotFramework-WebChat
+       ============================================= */
+
+    const WEB_CHAT_STYLE = {
+
+        backgroundColor: "#ffffff",
+
+        accent: "#005ea2",
+
+        primaryFont:
+            "Arial, Helvetica, sans-serif",
+
+        fontSizeSmall: "85%",
+
+        bubbleBackground: "#ffffff",
+
+        bubbleBorderColor: "#ffffff",
+
+        bubbleBorderWidth: 0,
+
+        bubbleBorderRadius: 4,
+
+        bubbleTextColor: "#202b33",
+
+        bubbleFromUserBackground: "#f4f6f8",
+
+        bubbleFromUserBorderColor: "#d6dee6",
+
+        bubbleFromUserBorderWidth: 1,
+
+        bubbleFromUserBorderRadius: 5,
+
+        bubbleFromUserTextColor: "#202b33",
+
+        bubbleMaxWidth: 740,
+
+        bubbleMinWidth: 70,
+
+        paddingRegular: 16,
+
+        paddingWide: 24,
+
+        botAvatarInitials: "L",
+
+        botAvatarBackgroundColor: "#142b45",
+
+        avatarSize: 30,
+
+        hideUploadButton: true,
+
+        sendBoxBackground: "#ffffff",
+
+        sendBoxBorderTop:
+            "1px solid #d6dee6",
+
+        sendBoxHeight: 64,
+
+        sendBoxTextColor: "#202b33",
+
+        sendBoxPlaceholderColor: "#697989",
+
+        sendBoxButtonColor: "#005ea2",
+
+        sendBoxButtonColorOnHover: "#004779",
+
+        sendBoxTextWrap: true,
+
+        suggestedActionBackground: "#ffffff",
+
+        suggestedActionBorderColor: "#d6dee6",
+
+        suggestedActionBorderRadius: 4,
+
+        suggestedActionTextColor: "#005ea2",
+
+        timestampColor: "#526373"
+
+    };
+
+    /* =============================================
+       33. CLEAN UP EXISTING CONNECTION
+
+       Called before establishing a new conversation.
+       ============================================= */
+
+    function disposeDirectLine() {
+
+        state.directLineSubscriptions.forEach(
+            subscription => {
+
+                if (
+                    subscription &&
+                    typeof subscription.unsubscribe ===
+                    "function"
+                ) {
+
+                    subscription.unsubscribe();
+
+                }
+
+            }
+        );
+
+        state.directLineSubscriptions = [];
+
+        if (state.directLine) {
+
+            try {
+
+                state.directLine.end();
+
+            } catch {
+
+                // Existing connection may already be closed.
+
+            }
+
+            state.directLine = null;
+
+        }
+
+        /*
+         * Replace the old Web Chat host rather than
+         * reusing a previously mounted React container.
+         */
+
+        const replacement = createElement(
+            "div",
+            "webchat"
+        );
+
+        replacement.id = "webchat";
+
+        replacement.setAttribute("role", "region");
+
+        replacement.setAttribute(
+            "aria-label",
+            "LUCA program conversation"
+        );
+
+        elements.webchat.replaceWith(replacement);
+
+        elements.webchat = replacement;
+
+    }
+
+    /* =============================================
+       34. CONNECTION USER INTERFACE
+       ============================================= */
+
+    function showConnectionPanel(
+        title,
+        description,
+        showRetry = false
+    ) {
+
+        elements.contentScroll.hidden = true;
+
+        elements.composer.hidden = true;
+
+        elements.liveWorkspace.hidden = true;
+
+        elements.connectionPanel.hidden = false;
+
+        elements.connectionTitle.textContent = title;
+
+        elements.connectionDescription.textContent =
+            description;
+
+        elements.retryButton.hidden = !showRetry;
+
+    }
+
+    function showLiveChat() {
+
+        elements.contentScroll.hidden = true;
+
+        elements.composer.hidden = true;
+
+        elements.connectionPanel.hidden = true;
+
+        elements.liveWorkspace.hidden = false;
+
+    }
+
+    /* =============================================
+       35. INITIALIZE LIVE COPILOT CHAT
+       ============================================= */
+
+    async function initializeCopilot() {
+
+        /*
+         * Prevent outdated asynchronous connections
+         * from overriding a newer conversation.
+         */
+
+        const generation = ++state.generation;
+
+        disposeDirectLine();
+
+        resetConversationTitle();
+
+        setStatus("Connecting...", "connecting");
+
+        showConnectionPanel(
+
+            "Connecting to knowledge center",
+
+            "Establishing a connection to the " +
+            "program knowledge assistant."
+
+        );
+
+        try {
+
+            /*
+             * Load Microsoft Web Chat and request
+             * connection credentials.
+             */
+
+            const [WebChat, connection] =
+                await Promise.all([
+
+                    loadMicrosoftWebChat(),
+
+                    getCopilotConnection()
+
+                ]);
+
+            if (generation !== state.generation) {
+
+                return;
+
+            }
+
+            /*
+             * Direct Line is the messaging connection
+             * between this website and Copilot Studio.
+             */
+
+            const directLine =
+                WebChat.createDirectLine({
+
+                    token: connection.token,
+
+                    domain: connection.domain
+
+                });
+
+            state.directLine = directLine;
+
+            /*
+             * Detect the first user question so that
+             * the sidebar shows the conversation title.
+             *
+             * No questions are stored in a database.
+             */
+
+            const store = WebChat.createStore(
+
+                {},
+
+                () => next => action => {
+
+                    if (
+                        generation === state.generation &&
+                        action.type === "DIRECT_LINE/POST_ACTIVITY"
+                    ) {
+
+                        const activity =
+                            action.payload &&
+                            action.payload.activity;
+
+                        if (
+                            activity &&
+                            activity.type === "message" &&
+                            typeof activity.text === "string"
+                        ) {
+
+                            setConversationTitle(activity.text);
+
+                        }
+
+                    }
+
+                    return next(action);
+
+                }
+
+            );
+
+            showLiveChat();
+
+            /*
+             * Monitor the actual connection status.
+             *
+             * Direct Line connection status values:
+             * 0 = Uninitialized
+             * 1 = Connecting
+             * 2 = Online
+             * 3 = Expired token
+             * 4 = Failed to connect
+             * 5 = Ended
+             */
+
+            const statusSubscription =
+                directLine.connectionStatus$.subscribe(
+                    status => {
+
+                        if (
+                            generation !== state.generation
+                        ) {
+                            return;
+                        }
+
+                        switch (status) {
+
+                            case 0:
+                            case 1:
+
+                                setStatus(
+                                    "Connecting...",
+                                    "connecting"
+                                );
+
+                                break;
+
+                            case 2:
+
+                                setStatus(
+                                    "Knowledge base connected",
+                                    "connected"
+                                );
+
+                                break;
+
+                            case 3:
+
+                                setStatus(
+                                    "Session expired",
+                                    "error"
+                                );
+
+                                showConnectionPanel(
+
+                                    "Session expired",
+
+                                    "Start a new conversation " +
+                                    "to reconnect to the assistant.",
+
+                                    true
+
+                                );
+
+                                break;
+
+                            case 4:
+
+                                setStatus(
+                                    "Connection failed",
+                                    "error"
+                                );
+
+                                showConnectionPanel(
+
+                                    "Unable to connect",
+
+                                    "Check the agent's publishing, " +
+                                    "authentication and network " +
+                                    "configuration.",
+
+                                    true
+
+                                );
+
+                                break;
+
+                            case 5:
+
+                                setStatus(
+                                    "Conversation ended",
+                                    "error"
+                                );
+
+                                showConnectionPanel(
+
+                                    "Conversation ended",
+
+                                    "Start a new conversation " +
+                                    "to continue.",
+
+                                    true
+
+                                );
+
+                                break;
+
+                        }
+
+                    }
+                );
+
+            state.directLineSubscriptions.push(
+                statusSubscription
+            );
+
+            /*
+             * Render Microsoft's chat interface.
+             *
+             * The agent handles:
+             * - Document retrieval
+             * - Answer generation
+             * - Conversation context
+             * - Follow-up questions
+             * - Supported citations
+             *
+             * The website does NOT generate the live
+             * answers itself.
+             */
+
+            WebChat.renderWebChat(
+
+                {
+
+                    directLine: directLine,
+
+                    store: store,
+
+                    locale: "en-US",
+
+                    styleOptions: WEB_CHAT_STYLE
+
+                },
+
+                elements.webchat
+
+            );
+
+            /*
+             * Optional future enhancement:
+             *
+             * TODO:
+             * Configure a conversation-start event
+             * if the agent should display an opening
+             * message immediately.
+             *
+             * See Microsoft's official documentation:
+             * https://learn.microsoft.com/en-us/microsoft-copilot-studio/configure-bot-greeting
+             */
+
+        } catch (error) {
+
+            if (generation !== state.generation) {
+
+                return;
+
+            }
+
+            disposeDirectLine();
+
+            setStatus("Not connected", "error");
+
+            /*
+             * Show generic connection guidance.
+             * Do not display credentials or raw service
+             * responses on the public interface.
+             */
+
+            showConnectionPanel(
+
+                "Unable to connect to the knowledge center",
+
+                "Verify that the Copilot Studio agent is " +
+                "published, the token endpoint is configured, " +
+                "and custom website connections are permitted " +
+                "in your environment.",
+
+                true
+
+            );
+
+            /*
+             * Developer-only error type.
+             *
+             * Avoid logging tokens, full endpoint URLs,
+             * confidential documents or user questions.
+             */
+
+            console.warn(
+                "Copilot connection failed:",
+                error.name
+            );
+
+        }
+
+    }
+
+    /* =============================================
+       36. NEW CONVERSATION CONTROLLER
+       ============================================= */
+
+    function startNewConversation() {
+
+        if (CONFIG.mode === "copilot") {
+
+            initializeCopilot();
+
+        } else {
+
+            resetDemoConversation();
+
+        }
+
+    }
+
+    /* =============================================
+       37. EVENT LISTENERS
+       ============================================= */
+
+    elements.form.addEventListener(
+        "submit",
+        event => {
+
+            event.preventDefault();
+
+            if (CONFIG.mode === "demo") {
+
+                sendDemoMessage(elements.input.value);
+
+            }
+
+        }
+    );
+
+    elements.input.addEventListener(
+        "input",
+        () => {
+
+            resizeInput();
+
+            updateSendButton();
+
+        }
+    );
+
+    elements.input.addEventListener(
+        "keydown",
+        event => {
+
+            /*
+             * Enter sends.
+             * Shift + Enter adds a new line.
+             * Ignore Enter while composing characters
+             * through an input method editor.
+             */
+
+            if (
+                event.key === "Enter" &&
+                !event.shiftKey &&
+                !event.isComposing
+            ) {
+
+                event.preventDefault();
+
+                if (!elements.sendButton.disabled) {
+
+                    elements.form.requestSubmit();
+
+                }
+
+            }
+
+        }
+    );
+
+    document.querySelectorAll(
+        "[data-question]"
+    ).forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            sendDemoMessage(button.dataset.question);
+
+        });
+
+    });
+
+    elements.newConversation.addEventListener(
+        "click",
+        startNewConversation
+    );
+
+    elements.mobileNew.addEventListener(
+        "click",
+        startNewConversation
+    );
+
+    elements.retryButton.addEventListener(
+        "click",
+        initializeCopilot
+    );
+
+    /* =============================================
+       38. APPLICATION ENTRY POINT
+       ============================================= */
+
+    function initializeApplication() {
+
+        if (CONFIG.mode === "copilot") {
+
+            initializeCopilot();
+
+        } else {
+
+            setStatus("Demo mode");
+
+            elements.contentScroll.hidden = false;
+
+            elements.composer.hidden = false;
+
+            elements.liveWorkspace.hidden = true;
+
+            elements.connectionPanel.hidden = true;
+
+            updateSendButton();
+
+        }
+
+    }
+
+    initializeApplication();
+
+</script>
+
+</body>
+</html>
